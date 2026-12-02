@@ -2,7 +2,7 @@
 ;; Copyright 2017-2026 by Dave Pearson <davep@davep.org>
 
 ;; Author: Dave Pearson <davep@davep.org>
-;; Version: 1.3.0
+;; Version: 1.4.0
 ;; Keywords: convenience
 ;; URL: https://github.com/davep/itch.el
 ;; Package-Requires: ((emacs "24.4"))
@@ -52,13 +52,11 @@ If ERASE is non-nil reset the content of the buffer."
 
 If ERASE is non-nil reset the content of the buffer."
   (interactive "P")
-  (itch--setup "*scratch: Markdown*" erase)
-  (save-excursion
-    (goto-char (point-min))
-    (delete-region (point) (+ (point) 3))
-    (insert "[//]: # (")
-    (end-of-line)
-    (insert ")"))
+  (let ((initial-scratch-message
+         (format
+          "[//]: # (%s)\n\n"
+          (string-remove-prefix ";; "(car (split-string initial-scratch-message "\n"))))))
+    (itch--setup "*scratch: Markdown*" erase))
   (funcall (symbol-function 'markdown-mode)))
 
 (provide 'itch)
